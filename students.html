@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Students | Shanto Rahman</title>
+  <link rel="stylesheet" href="styles.css">
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+  >
+</head>
+<body>
+  <div id="header-placeholder"></div>
+  <script>
+    fetch('header.html')
+      .then(response => response.text())
+      .then(data => {
+        document.getElementById('header-placeholder').innerHTML = data;
+        if (typeof initMenuToggle === 'function') {
+          initMenuToggle();
+        }
+      });
+  </script>
+
+  <div class="container">
+    <section id="phd-students">
+      <h2>PhD Students</h2>
+      <p>I am seeking motivated PhD students. If you are interested in working with me, please <a href="mailto:shanto.rahman@utdallas.edu">email me</a>.</p>
+    </section>
+
+    <section id="undergraduate-students">
+      <h2>Undergraduate Students</h2>
+      <ul>
+        <!-- Add one entry per student, e.g.:
+        <li><strong>Name</strong> &middot; Project / RIDE course &middot; Fall 2026 &ndash; Present</li>
+        -->
+        <li>William Leang</li>
+        <li>Samuel Song</li>
+        <li>Srujana Ponduri</li>
+        <li>Joscelin Lake</li>
+        <li>Daniel Watson</li>
+        <li> Alexis_D'Andrea</li>
+        <li>Joscelin Lake</li>
+        <li> Rithanya Rakesh</li>
+        <li> Anish Javvadi</li>
+        <li> Keerthana Krishna</li>
+        <li> Fuad Abdalla</li>
+        <li> Connor Stokes</li>
+        <li> Srujana Ponduri</li>   
+      </ul>
+    </section>
+
+    <section id="remote-interns">
+      <h2>Remote Interns</h2>
+      <ul>
+        <!-- Add one entry per intern, e.g.:
+        <li><strong>Name</strong> (Home institution) &middot; Project &middot; Term</li>
+        -->
+        <li>Coming soon.</li>
+      </ul>
+      <p>Interested in remote research or our reading group? Join our
+        <a href="https://join.slack.com/t/reading-reliable-se/shared_invite/zt-4dmly2j9c-TXzs5KU~pEkKJpJxayKLuA" target="_blank" rel="noopener">Slack channel</a>.</p>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+  <script>
+    // Append the number of unique names to each list heading, e.g. "Undergraduate Students (12)".
+    ['undergraduate-students', 'remote-interns'].forEach(id => {
+      const section = document.getElementById(id);
+      const names = new Set(
+        [...section.querySelectorAll('ul li')]
+          .map(li => li.textContent.trim())
+          .filter(t => t && !/^coming soon/i.test(t))
+      );
+      if (names.size) section.querySelector('h2').textContent += ' (' + names.size + ')';
+    });
+  </script>
+  <footer style="text-align:center; margin: 40px 0 20px 0; color: #888; font-size: 0.95rem;">
+    &copy; 2025 Shanto Rahman. All rights reserved.
+  </footer>
+</body>
+</html>
