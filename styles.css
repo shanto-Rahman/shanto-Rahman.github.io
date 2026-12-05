@@ -22,7 +22,7 @@ header {
 
 /* Specific styling for the H1 in the header */
 header h1 {
-  margin: 0 0 0 60px; /* Add left margin to align with profile image */
+  margin: 0 0 0 10px; /* Add left margin to align with profile image */
   font-size: 2rem;
   color: #fff;
   /* Flex-grow to push nav to the right on desktop if it's there */
